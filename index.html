@@ -1,1 +1,219 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Il était une fois, nous.</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- ALBUM CHIFFRÉ : rempli automatiquement -->
+<script type="application/json" id="album-data">null</script>
+
+<!-- ÉCRAN DE CONNEXION -->
+<section id="connexion" class="connexion">
+    <div class="login-card">
+        <span class="sur-titre">Un livre de famille • Noël 2026</span>
+        <div class="coeur">♡</div>
+
+        <h1>Il était une fois,<br><em>nous.</em></h1>
+
+        <p>Les années passent.<br>
+        Les souvenirs restent.</p>
+
+        <form id="login-form" hidden>
+            <input type="password" id="password"
+                   placeholder="Notre mot de passe familial"
+                   autocomplete="current-password" required>
+
+            <button type="submit" class="btn">
+                Ouvrir notre histoire
+            </button>
+        </form>
+
+        <div id="premiere-visite" hidden>
+            <button id="apercu" class="btn">
+                Découvrir un aperçu
+            </button>
+
+            <button id="preparer" class="btn secondaire">
+                Préparer mon album
+            </button>
+        </div>
+
+        <p id="login-message" class="message" role="status"></p>
+        <small>Un petit morceau de notre éternité.</small>
+    </div>
+</section>
+
+<!-- SITE PRINCIPAL -->
+<div id="site" hidden>
+
+    <header>
+        <a href="#accueil" class="logo">
+            Il était une fois, <em>nous.</em>
+        </a>
+
+        <nav>
+            <a href="#accueil">Accueil</a>
+            <a href="#chronologie">Notre histoire</a>
+            <button id="random-nav">Au hasard</button>
+            <button id="modifier" hidden>Ajouter des photos</button>
+            <button id="deconnexion">Fermer le livre</button>
+        </nav>
+    </header>
+
+    <!-- ACCUEIL -->
+    <section class="hero" id="accueil">
+        <div class="hero-texte">
+            <span class="sur-titre">
+                Les années passent • Les souvenirs restent
+            </span>
+
+            <h1>Une vie.<br>Mille <em>souvenirs.</em></h1>
+
+            <p>
+                Des instants minuscules aux grandes étapes.
+                Des années de rires, de bonheur et d'amour.
+                Tout ce qui fait de nous une famille.
+            </p>
+
+            <a href="#chronologie" class="btn">
+                Remonter le temps ↓
+            </a>
+
+            <button id="random-hero" class="btn secondaire">
+                Un souvenir au hasard ↝
+            </button>
+        </div>
+
+        <div id="photos-flottantes" class="photos-flottantes"></div>
+        <span class="etoile etoile-1">✧</span>
+        <span class="etoile etoile-2">✧</span>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="introduction" id="chronologie">
+        <span class="sur-titre">Chapitre après chapitre</span>
+
+        <h2>Le fil de <em>nos vies.</em></h2>
+
+        <p>Une année, une nouvelle page de notre histoire.</p>
+
+        <div id="compteur" class="compteur"></div>
+        <div id="navigation-annees"></div>
+    </section>
+
+    <!-- CARROUSELS CRÉÉS AUTOMATIQUEMENT -->
+    <main id="albums"></main>
+
+    <!-- FIN -->
+    <section class="fin">
+        <span class="sur-titre">À tout ce qui nous attend</span>
+
+        <h2>Et l'histoire <em>continue...</em></h2>
+
+        <p>
+            Cette année, nous avions décidé de ne rien nous offrir.
+            Alors, plutôt que de vous acheter quelque chose,
+            j'ai décidé de vous offrir ce que nous avons
+            de plus précieux : notre histoire.
+        </p>
+
+        <p>
+            Ce livre n'est pas terminé.
+            Il nous reste encore tant de pages à écrire ensemble.
+        </p>
+
+        <div class="signature">
+            Avec tout mon amour,<br>Anaïs ♡
+        </div>
+
+        <a href="#accueil" class="btn secondaire">
+            Revenir au début ↑
+        </a>
+    </section>
+
+    <footer>
+        Il était une fois, nous. — Noël 2026
+        <br>Fait avec amour ♡
+    </footer>
+</div>
+
+<!-- PHOTO EN PLEIN ÉCRAN -->
+<dialog id="visionneuse">
+    <button id="fermer-photo" class="fermer"
+            aria-label="Fermer">×</button>
+
+    <div class="visionneuse-contenu">
+        <button id="photo-precedente" class="fleche"
+                aria-label="Photo précédente">‹</button>
+
+        <div id="grande-photo"></div>
+
+        <button id="photo-suivante" class="fleche"
+                aria-label="Photo suivante">›</button>
+    </div>
+
+    <p id="legende-photo"></p>
+
+    <button id="random-photo" class="btn secondaire">
+        Un autre souvenir ↝
+    </button>
+</dialog>
+
+<!-- IMPORTATION DES PHOTOS -->
+<dialog id="editeur">
+    <button id="fermer-editeur" class="fermer"
+            aria-label="Fermer">×</button>
+
+    <span class="sur-titre">Notre atelier de souvenirs</span>
+    <h2>Préparer <em>notre livre.</em></h2>
+
+    <p>Choisis une année et sélectionne plusieurs photos à la fois.</p>
+
+    <label for="annee">Année des photographies</label>
+    <input type="number" id="annee"
+           min="1800" max="2100" value="2005">
+
+    <label for="fichiers">Sélectionner les photos</label>
+    <input type="file" id="fichiers" accept="image/*" multiple>
+
+    <p>Ou importe un dossier contenant des sous-dossiers par année.</p>
+
+    <input type="file" id="dossiers" webkitdirectory multiple>
+
+    <p id="import-message" class="message" role="status"></p>
+
+    <div id="liste-importations"></div>
+
+    <hr>
+
+    <label for="nouveau-password">
+        Choisir le mot de passe familial
+    </label>
+
+    <input type="password" id="nouveau-password"
+           minlength="12" autocomplete="new-password"
+           placeholder="12 caractères minimum">
+
+    <button id="enregistrer" class="btn">
+        Enregistrer mon album protégé ↓
+    </button>
+
+    <p id="save-message" class="message" role="status"></p>
+
+    <small>
+        Le site téléchargera un nouveau fichier index.html.
+        Remplace l'ancien par celui-ci, en conservant
+        style.css et script.js dans le même dossier.
+    </small>
+</dialog>
+
+</body>
+</html>
+
